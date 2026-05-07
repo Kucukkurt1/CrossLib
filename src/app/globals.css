@@ -1,0 +1,302 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep blue / night-sky (was purple) */
+    --background: 222 42% 5%;
+    --foreground: 210 30% 96%;
+    --card: 222 38% 7%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 38% 7%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 215 90% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 28% 12%;
+    --secondary-foreground: 210 25% 92%;
+    --muted: 220 26% 12%;
+    --muted-foreground: 215 16% 58%;
+    --accent: 218 45% 16%;
+    --accent-foreground: 210 30% 96%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 28% 18%;
+    --input: 220 32% 14%;
+    --ring: 215 90% 58%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-color: hsl(222, 42%, 5%);
+  }
+}
+
+/* ─── Neon glow utilities ─────────────────────────────────────────────────── */
+
+@layer utilities {
+  .neon-text {
+    text-shadow:
+      0 0 8px hsl(215 90% 60% / 0.9),
+      0 0 20px hsl(215 85% 55% / 0.5),
+      0 0 40px hsl(220 80% 50% / 0.3);
+  }
+
+  .neon-border {
+    box-shadow:
+      0 0 6px hsl(215 85% 55% / 0.45),
+      0 0 20px hsl(220 80% 50% / 0.22),
+      inset 0 0 6px hsl(215 90% 60% / 0.1);
+  }
+
+  .neon-card {
+    background: linear-gradient(
+      135deg,
+      hsl(222 40% 8% / 0.95) 0%,
+      hsl(220 38% 10% / 0.92) 100%
+    );
+    border: 1px solid hsl(215 40% 32% / 0.4);
+    box-shadow:
+      0 0 15px hsl(215 90% 50% / 0.1),
+      inset 0 0 30px hsl(215 90% 55% / 0.04);
+    backdrop-filter: blur(12px);
+  }
+
+  .neon-button {
+    background: linear-gradient(135deg, hsl(215 90% 52%), hsl(205 90% 48%));
+    box-shadow:
+      0 0 15px hsl(215 90% 50% / 0.45),
+      0 0 40px hsl(215 90% 50% / 0.2);
+  }
+
+  .neon-button:hover {
+    box-shadow:
+      0 0 20px hsl(215 90% 58% / 0.6),
+      0 0 60px hsl(215 90% 52% / 0.25);
+  }
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(222 40% 7%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(220 40% 28%);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(215 55% 40%);
+}
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px hsl(215 90% 55% / 0.35); }
+  50% { box-shadow: 0 0 30px hsl(215 90% 60% / 0.6), 0 0 60px hsl(220 85% 50% / 0.25); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Landing: seamless platform marquee */
+@keyframes landing-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.landing-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: landing-marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee-track {
+    animation: none;
+  }
+}
+
+/* Landing: gentle drift for hero cover stack */
+@keyframes landing-cover-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.landing-cover-drift {
+  animation: landing-cover-drift 5s ease-in-out infinite;
+}
+
+.landing-cover-drift-delayed {
+  animation: landing-cover-drift 5s ease-in-out 0.35s infinite;
+}
+
+.landing-cover-drift-slow {
+  animation: landing-cover-drift 6s ease-in-out 0.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-cover-drift,
+  .landing-cover-drift-delayed,
+  .landing-cover-drift-slow {
+    animation: none;
+  }
+}
+
+/* Picker result: multi-hub fireworks; longer visible burst + cycle */
+@keyframes picker-ember-loop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.45);
+  }
+  48% {
+    opacity: 0;
+    transform: translate(var(--ex, 80px), var(--ey, -60px)) scale(0.1);
+  }
+  48.1%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.45);
+  }
+}
+
+@keyframes picker-flash-loop {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.35);
+  }
+  34% {
+    opacity: 0;
+    transform: scale(2.65);
+  }
+  34.1%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+
+@keyframes picker-trail-loop {
+  0% {
+    opacity: 0.92;
+    transform: translate(0, 0) scaleY(0.35);
+  }
+  26% {
+    opacity: 0;
+    transform: translate(var(--tx, 0), var(--ty, -100px)) scaleY(1);
+  }
+  26.1%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scaleY(0.35);
+  }
+}
+
+.picker-fw-cycle {
+  --picker-fw-period: 3.35s;
+}
+
+.picker-ember {
+  animation: picker-ember-loop var(--picker-fw-period, 1.75s) ease-out infinite;
+}
+
+.picker-flash {
+  animation: picker-flash-loop var(--picker-fw-period, 1.75s) ease-out infinite;
+}
+
+.picker-trail {
+  animation: picker-trail-loop var(--picker-fw-period, 1.75s) ease-out infinite;
+}
+
+/* Phase stagger (scaled for longer period) */
+.picker-fw-phase-b {
+  animation-delay: 0.16s;
+}
+
+.picker-fw-phase-c {
+  animation-delay: 0.08s;
+}
+
+.picker-fw-phase-d {
+  animation-delay: 0.24s;
+}
+
+/* Picker card table: shuffle deal-in */
+@keyframes picker-deck-deal-in {
+  0% {
+    transform: scale(0.88) translateY(1.25rem);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  55% {
+    transform: scale(1.03) translateY(-0.35rem);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.picker-deck-deal-in {
+  animation: picker-deck-deal-in 0.42s cubic-bezier(0.33, 1.18, 0.48, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picker-ember,
+  .picker-flash,
+  .picker-trail {
+    animation: none !important;
+    animation-delay: 0s !important;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .picker-deck-deal-in {
+    animation: none !important;
+  }
+}
+
+/* ─── Selection color ─────────────────────────────────────────────────────── */
+
+::selection {
+  background: hsl(215 90% 50% / 0.32);
+  color: hsl(210 30% 97%);
+}
